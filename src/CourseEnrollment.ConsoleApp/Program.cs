@@ -33,6 +33,23 @@ try
     {
         enrollmentRepository.Add(enrollment);
     }
+    
+    ReportService reportService = new(
+        studentRepository,
+        enrollmentRepository,
+        courseRepository
+    );
+    
+    
+    
+    Console.WriteLine("\nStudents in COMP242:");
+
+    Guid courseId = Guid.Parse("bbbbbbbb-2222-2222-2222-222222222222");
+
+    foreach (Student student in reportService.GetStudentsInCourse(courseId))
+    {
+        Console.WriteLine($"{student.FirstName} {student.LastName}");
+    }
 
     // Create enrollment service
     EnrollmentService enrollmentService = new(
@@ -60,6 +77,73 @@ try
     {
         Console.WriteLine($"{studentNumber}. {student.FirstName} {student.LastName}");
         studentNumber++;
+    }
+    
+    Console.WriteLine("\nStudent Count Per Course:");
+
+    foreach (var result in reportService.GetStudentCountPerCourse())
+    {
+        Console.WriteLine($"{result.CourseCode}: {result.StudentCount} students");
+    }
+    
+    Console.WriteLine("\nFull Courses:");
+
+    foreach (Course course in reportService.GetFullCourses())
+    {
+        Console.WriteLine($"{course.Code} - {course.Title}");
+    }
+    
+    Console.WriteLine("\nStudents With No Enrollments:");
+
+    foreach (Student student in reportService.GetStudentsWithNoEnrollments())
+    {
+        Console.WriteLine($"{student.FirstName} {student.LastName}");
+    }
+    
+    
+    Console.WriteLine("\nAverage Grade Per Course:");
+
+    foreach (var result in reportService.GetAverageGradePerCourse())
+    {
+        Console.WriteLine($"{result.CourseCode}: {result.AverageGrade:F2}");
+    }
+    
+    Console.WriteLine("\nTop 3 Students:");
+
+    foreach (var result in reportService.GetTopThreeStudents())
+    {
+        Console.WriteLine($"{result.StudentName}: {result.AverageGrade:F2}");
+    }
+    
+    
+    Console.WriteLine("\nTotal Credits Per Student:");
+
+    foreach (var result in reportService.GetTotalCreditsPerStudent())
+    {
+        Console.WriteLine($"{result.StudentName}: {result.TotalCredits} credits");
+    }
+    
+    Console.Write("\nEnter student name to search: ");
+    string searchName = Console.ReadLine() ?? "";
+
+    var searchResults = reportService.SearchStudentsByName(searchName);
+
+    foreach (Student student in searchResults)
+    {
+        Console.WriteLine($"{student.FirstName} {student.LastName}");
+    }
+    
+    Console.Write("\nEnter page number: ");
+    int pageNumber = int.Parse(Console.ReadLine() ?? "1");
+
+    Console.Write("Enter page size: ");
+    int pageSize = int.Parse(Console.ReadLine() ?? "3");
+
+    var page = reportService.GetStudentsPaged(pageNumber, pageSize);
+
+    foreach (Student student in page)
+    {
+        Console.WriteLine($"{student.FirstName} {student.LastName}");
     }
 
     // Display courses
