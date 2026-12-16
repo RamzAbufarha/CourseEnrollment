@@ -70,6 +70,20 @@
       "LastName": "Ibrahim",
       "Email": "rana@example.com",
       "DateOfBirth": "2002-02-28T00:00:00"
+    },
+    {
+      "Id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+      "FirstName": "Mariam",
+      "LastName": "Odeh",
+      "Email": "mariam@example.com",
+      "DateOfBirth": "2003-07-19T00:00:00"
+    },
+    {
+      "Id": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+      "FirstName": "Adam",
+      "LastName": "Nasser",
+      "Email": "adam@example.com",
+      "DateOfBirth": "2002-10-11T00:00:00"
     }
   ],
   "Courses": [
@@ -78,38 +92,37 @@
       "Code": "COMP1331",
       "Title": "Programming 1",
       "Credits": 3,
-      "Capacity": 40
+      "Capacity": 15
     },
     {
       "Id": "bbbbbbbb-2222-2222-2222-222222222222",
       "Code": "COMP242",
       "Title": "Object Oriented Programming",
       "Credits": 3,
-      "Capacity": 5
+      "Capacity": 12
     },
     {
       "Id": "cccccccc-3333-3333-3333-333333333333",
       "Code": "COMP231",
       "Title": "Data Structures",
       "Credits": 3,
-      "Capacity": 4
+      "Capacity": 10
     },
     {
       "Id": "dddddddd-4444-4444-4444-444444444444",
       "Code": "MATH101",
       "Title": "Calculus",
       "Credits": 4,
-      "Capacity": 6
+      "Capacity": 12
     },
     {
       "Id": "eeeeeeee-5555-5555-5555-555555555555",
       "Code": "COMP338",
       "Title": "Artificial Intelligence",
       "Credits": 3,
-      "Capacity": 10
+      "Capacity": 15
     }
   ],
-
   "Enrollments": [
     {
       "Id": "10000001-0000-0000-0000-000000000001",
@@ -287,5 +300,4 @@
       "Grade": 87
     }
   ]
-
 }

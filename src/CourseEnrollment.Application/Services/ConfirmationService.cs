@@ -6,6 +6,7 @@ public class ConfirmationService
 {
     public async Task SendConfirmationAsync(Student student, Course course, CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         Console.WriteLine($"Sending confirmation email to {student.Email}...");
         await Task.Delay(2000, cancellationToken);
         
