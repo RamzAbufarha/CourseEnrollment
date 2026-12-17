@@ -10,7 +10,6 @@ public class DataFileService
 
     public async Task<AppData> LoadAsync()
     {
-        Console.WriteLine($"Loading data from: {_filePath}");
 
         if (!File.Exists(_filePath))
         {
@@ -30,13 +29,7 @@ public class DataFileService
         {
             return new AppData();
         }
-
-        Course? course = data.Courses.FirstOrDefault(
-            c => c.Code == "COMP338"
-        );
-
-        Console.WriteLine($"Loaded COMP338 Capacity: {course?.Capacity}");
-
+        
         return data;
     }
 

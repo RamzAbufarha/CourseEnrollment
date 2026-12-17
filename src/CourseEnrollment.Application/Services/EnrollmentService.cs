@@ -33,7 +33,7 @@ public class EnrollmentService
 
         if (student == null)
         {
-            throw new StudentNotFoundException(studentId);
+            throw new StudentNotFoundException("Selected student");
         }
         
         Course?  course = _courseRepository.GetById(courseId);
@@ -45,10 +45,12 @@ public class EnrollmentService
         
         bool alreadyEnrolled = _enrollmentRepository.Find(
             e => e.StudentId == studentId && e.CourseId == courseId).Any();
-
+        
         if (alreadyEnrolled)
         {
-            throw new DuplicateEnrollmentException(studentId, courseId);
+            string studentName = $"{student.FirstName} {student.LastName}";
+
+            throw new DuplicateEnrollmentException(studentName, course.Code);
         }
 
         int enrolledCount = _enrollmentRepository.Find(e => e.CourseId == courseId).Count();
@@ -56,7 +58,8 @@ public class EnrollmentService
        
         if (enrolledCount >= course.Capacity)
         {
-            throw new CourseFullException(courseId);
+            throw new CourseFullException(course.Code);
+            
         }
 
         Enrollment enrollment = new Enrollment
@@ -78,7 +81,7 @@ public class EnrollmentService
     public async Task<List<(Guid StudentId, bool Success, string? Error)>>
         BulkEnrollAsync(IEnumerable<(Guid StudentId, Guid CourseId)> enrollments)
     {
-        Task<(Guid StudentId, bool Success, string? Errpr)>[] tasks = enrollments.Select(async item =>
+        Task<(Guid StudentId, bool Success, string? Error)>[] tasks = enrollments.Select(async item =>
         {
             await _bulkEnrollmentLock.WaitAsync();
 
